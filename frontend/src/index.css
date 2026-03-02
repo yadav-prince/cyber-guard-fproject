@@ -1,0 +1,197 @@
+@import "tailwindcss";
+
+/* ===== Custom Design Tokens ===== */
+:root {
+  --cyber-primary: #00f0ff;
+  --cyber-secondary: #7b2fff;
+  --cyber-accent: #ff2d55;
+  --cyber-success: #00e676;
+  --cyber-warning: #ffab00;
+  --cyber-danger: #ff1744;
+  --cyber-bg-dark: #0a0e1a;
+  --cyber-bg-card: #111827;
+  --cyber-bg-surface: #1a1f36;
+  --cyber-border: #1e293b;
+  --cyber-text: #e2e8f0;
+  --cyber-text-muted: #64748b;
+  --glow-primary: 0 0 20px rgba(0, 240, 255, 0.3);
+  --glow-secondary: 0 0 20px rgba(123, 47, 255, 0.3);
+  --glow-danger: 0 0 20px rgba(255, 29, 68, 0.3);
+}
+
+/* ===== Base Styles ===== */
+* { box-sizing: border-box; }
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background: var(--cyber-bg-dark);
+  color: var(--cyber-text);
+  min-height: 100vh;
+}
+
+/* ===== Scrollbar ===== */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--cyber-bg-dark); }
+::-webkit-scrollbar-thumb { background: var(--cyber-border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--cyber-primary); }
+
+/* ===== Cyber Glow Effects ===== */
+.glow-primary { box-shadow: var(--glow-primary); }
+.glow-secondary { box-shadow: var(--glow-secondary); }
+.glow-danger { box-shadow: var(--glow-danger); }
+
+.cyber-card {
+  background: var(--cyber-bg-card);
+  border: 1px solid var(--cyber-border);
+  border-radius: 16px;
+  backdrop-filter: blur(12px);
+}
+
+.cyber-card:hover {
+  border-color: rgba(0, 240, 255, 0.2);
+  box-shadow: var(--glow-primary);
+}
+
+.cyber-input {
+  background: var(--cyber-bg-surface);
+  border: 1px solid var(--cyber-border);
+  border-radius: 10px;
+  padding: 12px 16px;
+  color: var(--cyber-text);
+  font-size: 0.95rem;
+  transition: all 0.2s;
+  width: 100%;
+}
+.cyber-input:focus {
+  outline: none;
+  border-color: var(--cyber-primary);
+  box-shadow: 0 0 0 3px rgba(0, 240, 255, 0.1);
+}
+
+.cyber-btn {
+  padding: 12px 28px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.cyber-btn-primary {
+  background: linear-gradient(135deg, #00f0ff, #7b2fff);
+  color: #0a0e1a;
+}
+.cyber-btn-primary:hover {
+  box-shadow: 0 0 30px rgba(0, 240, 255, 0.4);
+  transform: translateY(-1px);
+}
+
+.cyber-btn-danger {
+  background: linear-gradient(135deg, #ff1744, #ff6d00);
+  color: #fff;
+}
+.cyber-btn-danger:hover {
+  box-shadow: 0 0 30px rgba(255, 23, 68, 0.4);
+  transform: translateY(-1px);
+}
+
+.cyber-btn-outline {
+  background: transparent;
+  border: 1px solid var(--cyber-primary);
+  color: var(--cyber-primary);
+}
+.cyber-btn-outline:hover {
+  background: rgba(0, 240, 255, 0.1);
+}
+
+/* ===== Status Badges ===== */
+.badge {
+  padding: 4px 12px;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.badge-safe { background: rgba(0, 230, 118, 0.15); color: #00e676; }
+.badge-warning { background: rgba(255, 171, 0, 0.15); color: #ffab00; }
+.badge-danger { background: rgba(255, 23, 68, 0.15); color: #ff1744; }
+
+/* ===== Animated Gradient Background ===== */
+.cyber-bg-animated {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(ellipse at 20% 50%, rgba(0, 240, 255, 0.08), transparent 50%),
+              radial-gradient(ellipse at 80% 20%, rgba(123, 47, 255, 0.08), transparent 50%),
+              radial-gradient(ellipse at 50% 80%, rgba(255, 45, 85, 0.05), transparent 50%),
+              var(--cyber-bg-dark);
+}
+
+/* ===== Grid Lines Overlay ===== */
+.cyber-grid-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(rgba(0, 240, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+  pointer-events: none;
+}
+
+/* ===== Pulse Animations ===== */
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
+.animate-pulse-glow { animation: pulse-glow 2s ease-in-out infinite; }
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+.animate-float { animation: float 3s ease-in-out infinite; }
+
+/* ===== Gauge Component ===== */
+.gauge-container {
+  position: relative;
+  width: 200px;
+  height: 120px;
+}
+
+/* ===== Data Table ===== */
+.cyber-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+.cyber-table th {
+  background: var(--cyber-bg-surface);
+  padding: 12px 16px;
+  text-align: left;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--cyber-text-muted);
+  font-weight: 600;
+}
+.cyber-table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--cyber-border);
+  font-size: 0.9rem;
+}
+.cyber-table tr:hover td {
+  background: rgba(0, 240, 255, 0.03);
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+  .cyber-card { border-radius: 12px; }
+  .cyber-btn { padding: 10px 20px; font-size: 0.875rem; }
+}
